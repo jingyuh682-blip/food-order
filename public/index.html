@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b3d36" />
+  <title>一起点餐</title>
+  <link rel="stylesheet" href="/menu/styles.css" />
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <div id="app">
+    <header class="hero">
+      <div class="hero-brand">
+        <p class="brand">一起点餐</p>
+        <p id="sessionMeta" class="hero-sub">加载中…</p>
+      </div>
+      <a class="nav-link" href="/menu/admin">后台</a>
+    </header>
+
+    <section id="joinCard" class="panel join-panel">
+      <h2 class="panel-title">先告诉大家你是谁</h2>
+      <p class="panel-desc">输入昵称后开始选菜，可一次选多道</p>
+      <label for="nickname">昵称</label>
+      <input id="nickname" maxlength="20" placeholder="例如：小明" autocomplete="nickname" />
+      <button id="joinBtn" class="btn primary block">开始点餐</button>
+    </section>
+
+    <main id="orderMain" class="hidden">
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <h2 class="panel-title">今日菜单</h2>
+            <p class="panel-desc">加减数量加入购物车，最后统一确认</p>
+          </div>
+          <span id="lockHint" class="badge hidden">已锁定</span>
+        </div>
+        <div id="menuList" class="menu-grid"></div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">本场汇总</h2>
+        <div id="summaryBox" class="muted">暂无人提交</div>
+      </section>
+    </main>
+
+    <div id="cartBar" class="cart-bar hidden">
+      <button id="openCartBtn" class="cart-summary-btn" type="button">
+        <span id="cartBadge" class="cart-badge hidden">0</span>
+        <div>
+          <div id="cartText">购物车是空的</div>
+          <div id="cartSubText" class="tiny">点这里查看已选</div>
+        </div>
+      </button>
+      <button id="openCartPrimaryBtn" class="btn primary" type="button">去结算</button>
+    </div>
+
+    <div id="cartDrawer" class="drawer hidden" aria-hidden="true">
+      <div class="drawer-mask" id="cartMask"></div>
+      <div class="drawer-panel">
+        <div class="drawer-handle" aria-hidden="true"></div>
+        <div class="section-head">
+          <h2 class="panel-title">购物车</h2>
+          <button id="closeCartBtn" class="btn ghost compact" type="button">关闭</button>
+        </div>
+
+        <div class="cart-section">
+          <div class="category-title">我的已选</div>
+          <div id="cartList" class="cart-list"></div>
+          <label for="orderNote">整单备注</label>
+          <input id="orderNote" maxlength="100" placeholder="少辣、多米饭…" />
+          <div class="cart-total">
+            <span>我的合计</span>
+            <strong id="cartTotal">¥0.00</strong>
+          </div>
+          <button id="confirmBtn" class="btn primary block" type="button">确认我的菜品</button>
+        </div>
+
+        <div class="cart-section others-section">
+          <div class="category-title">大家已点（实时）</div>
+          <p class="panel-desc" style="margin-top:0">别人提交后会出现在这里，方便一起看单</p>
+          <div id="othersCartList" class="cart-list"></div>
+          <div class="cart-total subtle">
+            <span>全场已提交合计</span>
+            <strong id="othersCartTotal">¥0.00</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="confirmModal" class="drawer hidden" aria-hidden="true">
+      <div class="drawer-mask" id="confirmMask"></div>
+      <div class="drawer-panel confirm-panel">
+        <div class="drawer-handle" aria-hidden="true"></div>
+        <h2 class="panel-title">确认提交</h2>
+        <p class="panel-desc">核对无误后再最终提交</p>
+        <div id="confirmList" class="cart-list"></div>
+        <p id="confirmNote" class="tiny"></p>
+        <div class="cart-total">
+          <span>合计</span>
+          <strong id="confirmTotal">¥0.00</strong>
+        </div>
+        <div class="btn-row">
+          <button id="cancelConfirmBtn" class="btn ghost" type="button">返回修改</button>
+          <button id="submitBtn" class="btn primary grow" type="button">最终提交</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/menu/guest.js"></script>
+</body>
+</html>
